@@ -235,7 +235,7 @@ const RT={"Apartar el dinero ahorrado":"Deudas"};LG.forEach(x=>x[2].forEach(t=>R
 const caOf=t=>RT[t]||"Mi propósito",area=n=>n=="Deudas"?"Dinero":n;
 
 const tasksOn=d=>(S.L?.days?.[d]||[]).filter(x=>x.d).map(x=>x.t);
-// Linea de cada tarea sugerida: 0 Cuerpo, 1 Vinculos, 2 Crecer, 3 Finanzas
+// Linea de cada tarea sugerida: 0 Cuerpo, 1 Vinculos, 2 Mente, 3 Finanzas
 const LN={Familia:1,Amigos:1,"Hacer deporte":0,Descansar:0,Casa:2,Deudas:3},lineOf=t=>/ahorrad|precio|gasto|cuesta/i.test(t)?3:/cocinar/i.test(t)?0:LN[caOf(t)]??2;
 const pickList=(n,a,sel,type="checkbox")=>`<div class="ch ci">${a.map((x,i)=>`<label><input type="${type}" name="${n}" id="${n}_${E(x).replace(/[^\w]/g,"")}${i}" value="${E(x)}"${sel.includes(x)?" checked":""}><span>${ic(lg(x)?.[1]||caOf(x))}${E(x)}</span></label>`).join("")}</div>`;
 const recs=w=>{const m=lg(w.main)?.[2]||OW,o=w.g.filter(g=>g!=w.main).map(g=>lg(g)?.[2]||OW);return{all:[...new Set([...m,...o.flatMap(x=>x.slice(0,2))])],pre:[...new Set([...m.slice(0,2),...o.map(x=>x[0])])].slice(0,5)}};
@@ -411,7 +411,7 @@ const iso=(o=0,b=new Date())=>{const d=new Date(b.getFullYear(),b.getMonth(),b.g
 const DEF=[
 {n:"Cuerpo y energía",s:"Cuerpo",c:"#e5573b",d:"#b83a20",p:"Cuidar mi cuerpo para tener energía y claridad para todo lo demás. Sin salud, nada de lo otro se sostiene.",t:[["Hacer ejercicio 30 minutos","Caminar, correr, bici o gimnasio"],["Dormir 7 horas o más","Pantallas fuera media hora antes"],["Beber 2 litros de agua","Una botella siempre a mano"],["Comer con verdura en cada comida",""],["10 minutos de estiramientos o respiración",""],["Un día sin alcohol ni ultraprocesados",""]]},
 {n:"Vínculos",s:"Vínculos",c:"#c2337a",d:"#a72565",p:"Cuidar a las personas que quiero y estar presente de verdad.",t:[["Llamar a alguien que quiero","Sin prisa, solo para saber cómo está"],["Comer sin móvil en la mesa",""],["Dar las gracias a alguien","Con un motivo concreto"],["Escuchar 10 minutos sin interrumpir",""],["Proponer un plan juntos","Un paseo o un café"]]},
-{n:"Crecer",s:"Crecer",c:"#1f8a9e",d:"#17707f",p:"Aprender cada día y construir mi proyecto.",t:[["Leer 10 páginas",""],["Avanzar 30 minutos en mi proyecto","Lo primero, antes del móvil"],["Hacer una lección de un curso",""],["Escribir una idea o algo que aprendí",""],["Practicar algo que me cuesta","15 minutos bastan"]]},
+{n:"Mente",s:"Mente",c:"#1f8a9e",d:"#17707f",p:"Aprender cada día y construir mi proyecto.",t:[["Leer 10 páginas",""],["Avanzar 30 minutos en mi proyecto","Lo primero, antes del móvil"],["Hacer una lección de un curso",""],["Escribir una idea o algo que aprendí",""],["Practicar algo que me cuesta","15 minutos bastan"]]},
 {n:"Libertad financiera",s:"Finanzas",c:"#d99a1e",d:"#8a5d06",p:"Tener mis finanzas en orden para decidir con libertad.",t:[["Apuntar los gastos de hoy","Dos minutos"],["Apartar algo de dinero","La cantidad da igual"],["Un día sin compras de más","Espera 24 horas"],["Revisar un recibo o suscripción",""],["Preparar la comida en casa",""]]},
 {n:"Lo que el mundo necesita",s:"Mundo",c:"#4f5bd5",d:"#4450c4",p:"Devolver al mundo lo que he recibido, poniendo lo que sé al servicio de los demás.",t:[["Ayudar a alguien sin que me lo pida",""],["Enseñar algo que sé",""],["Recoger basura en un paseo",""],["Comprar en un comercio de barrio",""],["Informarme sobre un voluntariado",""]]}].map(l=>({...l,t:l.t.map(([t,h])=>({t,h}))}));
 const OLD=new Set([...DEF.flatMap(l=>l.t.map(x=>x.t)),"Un día sin compras por impulso","Moverme 30 minutos"]),HN={};DEF.forEach(l=>{l.t.forEach(x=>HN[x.t]=x.h);l.t=[]});
