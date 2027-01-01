@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>PasoAPaso: app gratis para crear buenos hábitos, paso a pasito</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4ce+gmp9mlXjBre5+K/KuUxQLg8T9waVGOxdSwZjR+o=' 'sha256-wLP0p22pm6NBcqQDaduPg2WvTBpU+Iq6uhimtITOzsI=' 'sha256-ZyCw66BP/LqBgRxSc6aI509+7XK3uZTDzS9gxvDOTLk=' 'sha256-SThH7MrztISwHa6yZl0yDJ/zfEJbNWr/vz8hx9bLxVM=' 'sha256-UWcNGV5885Qi03FoDNRZ/IbBVyghFpDVQ1ccvlN+9C8='; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: https://pasoapasito.goatcounter.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-4ce+gmp9mlXjBre5+K/KuUxQLg8T9waVGOxdSwZjR+o=' 'sha256-bbfaUSgiNMEVBXcz2rT06fz4lGeUl6KBLx0O+MuQdi8=' 'sha256-wLP0p22pm6NBcqQDaduPg2WvTBpU+Iq6uhimtITOzsI=' 'sha256-ZyCw66BP/LqBgRxSc6aI509+7XK3uZTDzS9gxvDOTLk=' 'sha256-SThH7MrztISwHa6yZl0yDJ/zfEJbNWr/vz8hx9bLxVM=' 'sha256-v/1IWzgztj8rRskIII2xW/JZqzWjWoXB31moqh/q1IM='; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: https://pasoapasito.goatcounter.com; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; upgrade-insecure-requests"><meta name="referrer" content="no-referrer">
 <meta name="description" content="Crea buenos hábitos que duren, paso a pasito. Elige los tuyos, di para qué los haces y avanza cada día con Pasito. Gratis y sin registro."><link rel="canonical" href="https://pasoapasito.es/">
 <meta name="theme-color" content="#0e4d5c"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PasoAPaso">
@@ -133,6 +133,17 @@ input,textarea{width:100%;font-size:16px;min-height:48px;padding:10px 12px;borde
 <noscript><h1>PasoAPaso: crea buenos hábitos, paso a pasito</h1><p>App gratis para crear hábitos que duren. Para usarla, activa JavaScript en tu navegador.</p><p><a href="que-es.html">Qué es PasoAPaso</a> · <a href="ideas-de-habitos.html">Ideas de hábitos</a></p></noscript><div id="app" data-s="0"><main><section id="s0" class="sc on" aria-label="Hoy"><h1>Hoy elijo mis pasos</h1></section><section id="s1" class="sc" aria-label="Líneas"></section><section id="s2" class="sc" aria-label="Semana"></section><section id="s3" class="sc" aria-label="Camino y apoyo"><div id="m" class="trv"></div></section></main><div id="guide"></div><nav aria-label="Pantallas"></nav></div>
 <div id="ov"></div><div id="ins" role="dialog" aria-label="Instalar PasoAPaso" hidden></div><canvas id="cf" aria-hidden="true"></canvas><div id="toast" role="status" aria-live="polite"></div>
 <script>if(self!==top){document.documentElement.textContent="";throw 0}</script>
+<script>
+{const F="pasoapaso-prueba",Q=new URLSearchParams(location.search).has("prueba");let on=Q,n=0;
+try{if(Q){sessionStorage.clear();sessionStorage.setItem(F,"0")}const v=sessionStorage.getItem(F);if(v!==null){on=true;n=+v||0}}catch{}
+if(on){window.Prueba=1;const st=sessionStorage;Object.defineProperty(window,"localStorage",{configurable:true,get:()=>st});
+if(window.localStorage!==st){document.documentElement.textContent="El modo prueba no funciona en este navegador.";throw 0}
+if(Q)history.replaceState(null,"","./");
+if(n){const D=Date,o=n*864e5;window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+o)}static now(){return D.now()+o}}}
+addEventListener("DOMContentLoaded",()=>{const c=document.createElement("div");c.id="prb";
+c.innerHTML='<style>#prb{position:fixed;top:38%;left:0;z-index:200;font:700 12px system-ui,sans-serif;text-align:center}#prb details{display:flex;align-items:flex-start}#prb summary{list-style:none;cursor:pointer;background:#ffb938;color:#2b1a00;border-radius:0 10px 10px 0;padding:14px 3px;writing-mode:vertical-rl;min-height:70px;width:max-content;box-shadow:0 2px 8px #0006}#prb summary::-webkit-details-marker{display:none}#prb div{background:#fff;color:#10333d;border-radius:16px;padding:12px;position:absolute;left:30px;top:-40px;width:250px;box-shadow:0 6px 24px #0008}#prb p{margin:0 0 8px;font-weight:400}#prb button{display:block;width:100%;min-height:46px;margin-top:8px;border:0;border-radius:12px;background:#0e4d5c;color:#fff;font:inherit;cursor:pointer}</style><details><summary>Prueba'+(n?" · día "+(n+1):"")+'</summary><div><p>Nada de esto toca tus datos ni sale en las estadísticas.</p><button data-p="dia">Pasar al día siguiente</button><button data-p="cero">Empezar de cero</button><button data-p="salir">Salir de la prueba</button></div></details>';
+document.body.append(c);c.onclick=e=>{const p=e.target.dataset.p;if(!p)return;if(p=="dia"){st.setItem(F,n+1);location.reload()}else if(p=="cero")location.replace("./?prueba");else{st.clear();location.replace("./")}}})}}
+</script>
 <script>
 // Pasito, el caminante. m: "" | "happy" | "point"; lv: 0 a 5; n: piedras en la mochila (30 al empezar, una menos por tarea hecha).
 const CARGA=30;
@@ -624,7 +635,7 @@ self.claude?.hot?.ready?self.claude.hot.ready(start):start(self.claude?.hot?.dat
 </script><script>
 // Contador anonimo: solo numeros. Nunca se envia el nombre de una tarea, un proposito ni nada escrito.
 {const g=k=>{try{return localStorage.getItem("pasoapaso-n-"+k)}catch{return "x"}},w=(k,v)=>{try{localStorage.setItem("pasoapaso-n-"+k,v)}catch{}};
-const off=()=>g("no")=="1"||navigator.globalPrivacyControl===true||navigator.doNotTrack=="1",aqui=location.hostname=="pasoapasito.es";
+const off=()=>g("no")=="1"||navigator.globalPrivacyControl===true||navigator.doNotTrack=="1",aqui=location.hostname=="pasoapasito.es"&&!window.Prueba;
 const env=(p,e)=>{if(off()||!aqui)return;const i=new Image();i.referrerPolicy="no-referrer";i.src="https://pasoapasito.goatcounter.com/count?p="+encodeURIComponent(p)+(e?"&e=true":"")+"&rnd="+Math.random().toString(36).slice(2)};
 const hoy=()=>new Date().toLocaleDateString("sv"),una=(k,p)=>{if(off()||g(k))return;w(k,hoy());env(p,1)},dia=(k,p)=>{if(off()||g(k)==hoy())return;w(k,hoy());env(p,1)};
 window.Cuenta={off:()=>g("no")=="1",env,una};
